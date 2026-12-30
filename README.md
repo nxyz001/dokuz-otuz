@@ -134,6 +134,17 @@ Uygulama gibi açmak için: Safari'de Paylaş düğmesi, "Ana Ekrana Ekle". İnt
 - Giriş 180 gün hatırlanır. Kodu değiştirmek herkesi çıkarır (Vercel'de değişiklikten sonra yeniden yayınlamak gerekir).
 - 15 dakikada adres başına 10, toplamda 200 yanlış denemeden sonra giriş geçici olarak durur. Girmiş olanlar etkilenmez. Bunun için yanlış denemelerin IP adresi saklanır; bir günden eskiler, sonraki yanlış denemede silinir.
 
+## Ziyaretçiye özel veri
+
+Hesap ve giriş yoktur. Siteyi ilk açan her tarayıcıya tahmin edilemez rastgele bir numara (`zid` çerezi, 2 yıl) verilir; ayarlar, işaretler, günlük ve CSV ile yüklenen mumlar bu numaraya bağlı saklanır. Fiyat verisi (Yahoo) herkesin ortak kullandığı veridir.
+
+- Başka tarayıcıdan, başka cihazdan ya da çerezler silindikten sonra açan yeni numara alır ve boş başlar. Telefon ile bilgisayar aynı kişi için ayrı verilerdir.
+- iPhone'da Safari ile "Ana Ekrana Ekle" ile açılan uygulamanın çerezleri ayrı tutulabilir. Arkadaşın siteyi doğrudan ana ekrandaki simgeden kullanmalı, ikisini karıştırmamalı. Gerçek iPhone'da denenmedi.
+- Numara bir şifre değildir: numarayı bilen veriyi görür. Numara yalnızca çerezde durur ve çerez `HttpOnly`'dir.
+- Sınırlar: ziyaretçi başına en fazla 500 işaret ve 200 günlük kaydı.
+- Numaradan önceki kurulumdan kalan tek kişilik kayıtlar (ayarlar, işaretler, günlük, CSV mumları), sayfayı tarayıcıda ilk açan ziyaretçiye geçer. Yeni kurulumda eski kayıt yoktur.
+- Telegram ve Databento/OANDA anahtarları yalnızca `.env`'de varsa çalışır ve herkes için ortaktır; yayında bu anahtarları tanımlama.
+
 ## Vercel'de yayınlama
 
 Site 2026-12-27'de yayınlandı: https://dokuz-otuz.vercel.app. Kod değişince yeniden yayınlamak için: `npx vercel@latest deploy --prod`. Kurulumda gerekenler:
