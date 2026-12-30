@@ -1,10 +1,10 @@
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 
-/** Erişim kodu: SITE_CODE tanımlıysa siteye yalnızca kodu bilen girer. Yayında (Vercel) kod zorunludur. */
+/** Erişim kodu: SITE_CODE tanımlıysa siteye yalnızca kodu bilen girer. Yayında (Vercel) ya kod ya da SITE_PUBLIC=evet zorunludur; ikisi de yoksa site kapalı kalır. */
 export const COOKIE = "giris", MIN_CODE = 10, COOKIE_DAYS = 180;
 export type Access = "open" | "locked" | "misconfigured";
-export function accessState(env: { SITE_CODE?: string; VERCEL?: string } = process.env as never): Access {
-  const code = env.SITE_CODE?.trim(); if (!code) return env.VERCEL ? "misconfigured" : "open";
+export function accessState(env: { SITE_CODE?: string; VERCEL?: string; SITE_PUBLIC?: string } = process.env as never): Access {
+  const code = env.SITE_CODE?.trim(); if (!code) return env.VERCEL && env.SITE_PUBLIC?.trim() !== "evet" ? "misconfigured" : "open";
   return code.length < MIN_CODE ? "misconfigured" : "locked";
 }
 const same = (a: string, b: string) => timingSafeEqual(createHash("sha256").update(a).digest(), createHash("sha256").update(b).digest());

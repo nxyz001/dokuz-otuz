@@ -5,7 +5,7 @@ import { newVisitor, validVisitor, VISITOR_COOKIE, VISITOR_DAYS, VISITOR_HEADER 
 /** Erişim kodu denetimi: sayfalar giriş ekranına gider, API 401 döner. */
 export function proxy(r: NextRequest) {
   const a = accessState(), { pathname, search } = r.nextUrl;
-  if (a === "misconfigured") return new NextResponse("Site kapalı: SITE_CODE tanımlı değil ya da 10 karakterden kısa.", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
+  if (a === "misconfigured") return new NextResponse("Site kapalı: SITE_CODE (en az 10 karakter) ya da SITE_PUBLIC=evet tanımlı değil.", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
   if (a === "locked" && pathname !== "/giris" && !tokenOk(r.cookies.get(COOKIE)?.value)) {
     if (pathname.startsWith("/api/")) return NextResponse.json({ error: "Erişim kodu gerekiyor. Sayfayı yenileyip kodu gir." }, { status: 401, headers: { "Cache-Control": "no-store" } });
     const u = r.nextUrl.clone(); u.pathname = "/giris"; u.search = ""; if (pathname !== "/") u.searchParams.set("next", pathname + search);

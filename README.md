@@ -128,7 +128,7 @@ Uygulama gibi açmak için: Safari'de Paylaş düğmesi, "Ana Ekrana Ekle". İnt
 
 ## Erişim kodu
 
-`SITE_CODE` tanımlıysa site açılmadan önce kod sorulur; sayfalar ve bütün API uçları kapalıdır. Kod en az 10 karakter olmalı. Bilgisayarda boş bırakılabilir. Vercel'de zorunludur: tanımlı değilse site herkese kapalı kalır (503).
+`SITE_CODE` tanımlıysa site açılmadan önce kod sorulur; sayfalar ve bütün API uçları kapalıdır. Kod en az 10 karakter olmalı. Bilgisayarda boş bırakılabilir. Vercel'de ya `SITE_CODE` ya da açıkça `SITE_PUBLIC=evet` gerekir; ikisi de yoksa site herkese kapalı kalır (503). 2026-12-30'dan beri yayındaki site kodsuzdur (`SITE_PUBLIC=evet`): adresi bilen herkes açabilir, ama herkes yalnızca kendi verisini görür. Fiyat çekme ve veritabanı kotası herkese açıktır. Kodu geri getirmek için Vercel'de `SITE_CODE` ekle ve `SITE_PUBLIC`'i sil.
 
 - Tek kod vardır, kişisel hesap yoktur. Kodu bilen herkes aynı ayarları, işaretleri ve günlüğü görür ve değiştirir.
 - Giriş 180 gün hatırlanır. Kodu değiştirmek herkesi çıkarır (Vercel'de değişiklikten sonra yeniden yayınlamak gerekir).

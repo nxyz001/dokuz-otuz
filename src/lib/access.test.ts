@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { accessState, codeOk, safeNext, tokenFor, tokenOk } from "./access";
 describe("erişim kodu", () => {
-  it("bilgisayarda isteğe bağlı, yayında zorunludur", () => {
-    expect([accessState({}), accessState({ VERCEL: "1" }), accessState({ VERCEL: "1", SITE_CODE: "  " }), accessState({ SITE_CODE: "kisa" }), accessState({ VERCEL: "1", SITE_CODE: "uzun-bir-kod" })]).toEqual(["open", "misconfigured", "misconfigured", "misconfigured", "locked"]);
+  it("bilgisayarda isteğe bağlı, yayında kod ya da SITE_PUBLIC ayarı zorunludur", () => {
+    expect([accessState({}), accessState({ VERCEL: "1" }), accessState({ VERCEL: "1", SITE_CODE: "  " }), accessState({ SITE_CODE: "kisa" }), accessState({ VERCEL: "1", SITE_CODE: "uzun-bir-kod" }), accessState({ VERCEL: "1", SITE_PUBLIC: "evet" }), accessState({ VERCEL: "1", SITE_PUBLIC: "hayir" }), accessState({ VERCEL: "1", SITE_PUBLIC: "evet", SITE_CODE: "kisa" })]).toEqual(["open", "misconfigured", "misconfigured", "misconfigured", "locked", "open", "misconfigured", "misconfigured"]);
   });
   it("yalnızca doğru kodu ve o koda ait çerezi kabul eder", () => {
     const k = "uzun-bir-kod";
